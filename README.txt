@@ -20,7 +20,7 @@ PANDUAN INSTALASI & CARA MENJALANKAN
 ------------------------------------------------------------------------
 Cara 1 - Menggunakan Node.js & Vite (Disarankan):
   1. Clone repositori atau ekstrak arsip .zip ini:
-       git clone [https://github.com/AndikaDwiputra007/villa-yuliana-educational-game.git](https://github.com/AndikaDwiputra007/villa-yuliana-educational-game.git)
+       git clone https://github.com/AndikaDwiputra007/villa-yuliana-educational-game.git 
        cd villa-yuliana-educational-game
   2. Install seluruh dependensi proyek:
        npm install

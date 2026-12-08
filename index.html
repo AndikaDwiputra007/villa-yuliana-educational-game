@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Educational Game 3D — Villa Yuliana Soppeng</title>
+    <link rel="stylesheet" href="/src/ui/styles.css" />
+  </head>
+  <body>
+    <div id="crosshair"></div>
+
+    <button id="btn-mobile-quests" type="button" class="hidden">📋 Misi</button>
+    <div id="mobile-controls" class="hidden">
+      <div id="mobile-joystick-zone" aria-label="Joystick Gerak">
+        <div id="mobile-joystick-knob"></div>
+      </div>
+      <div id="mobile-action-cluster">
+        <button id="btn-mobile-sprint" type="button">Lari</button>
+        <button id="btn-mobile-interact" type="button">AKSI</button>
+      </div>
+    </div>
+
+    <aside id="hud-left">
+      <div id="quest-tracker"></div>
+    </aside>
+    <aside id="hud-right">
+      <div class="badge-box" id="score-badge">Skor <b id="score-value">0</b></div>
+      <div class="badge-box" id="perf-stats">60 FPS | Avg: 60 FPS</div>
+      <div class="quick-actions">
+        <button id="btn-camera" type="button">[C] Orbit Control</button>
+        <button id="btn-lighting" type="button">[L] Siang / Malam</button>
+        <button id="btn-audio" type="button">[M] Musik: ON</button>
+        <button id="btn-replay-cutscene" type="button" class="hidden">[V] Cutscene Villa</button>
+      </div>
+    </aside>
+
+    <div id="cutscene-overlay" class="hidden">
+      <div class="letterbox-top">
+        <div class="cutscene-header-left">
+          <div class="vo-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div id="cutscene-badge">BABAK 1 / 5 • PENGENALAN SEJARAH</div>
+        </div>
+        <button id="btn-skip-cutscene" type="button">Lewati Cutscene [Esc]</button>
+      </div>
+      <div class="letterbox-bottom">
+        <div id="cutscene-title">Villa Yuliana — Kabupaten Soppeng</div>
+        <div id="cutscene-subtitle">Memuat narasi sejarah Villa Yuliana...</div>
+        <div class="cutscene-progress-track"><div id="cutscene-progress-fill"></div></div>
+        <div id="cutscene-vo-status">Memutar Voice Over Bahasa Indonesia...</div>
+      </div>
+    </div>
+    <div id="confetti-layer"></div>
+    <div id="quest-celebration-banner" class="hidden">
+      <div id="celebration-badge">✦ QUEST SELESAI ✦</div>
+      <div id="celebration-title">Judul Quest</div>
+      <div id="celebration-subtitle">Keterangan pencapaian</div>
+    </div>
+    <div id="toast-message" class="hidden"></div>
+    <div id="interact-prompt" class="hidden"></div>
+
+    <aside id="minimap-wrap">
+      <div id="minimap-header">
+        <div class="minimap-meta">
+          <span>MINIMAP</span>
+          <span id="minimap-floor">LT. 1</span>
+          <span id="minimap-count">10 item</span>
+        </div>
+        <button id="btn-minimap-toggle" type="button" title="Tampilkan / Sembunyikan Minimap">[N]</button>
+      </div>
+      <canvas id="minimap-canvas"></canvas>
+      <div id="minimap-legend">
+        <span><b style="color:#ffe066">◆</b> Kunci</span>
+        <span><b style="color:#4be3f0">●</b> Item Luar</span>
+        <span><b style="color:#5ee6b5">▲</b> Lt. 2</span>
+      </div>
+    </aside>
+    <section id="inventory-bar">
+      <div class="inv-title">INVENTORY ARTEFAK & KUNCI</div>
+      <div id="inventory-list"></div>
+    </section>
+    <div id="info-modal" class="hidden">
+      <div id="modal-category">EDUCATIONAL GAME • BUDAYA SOPPENG</div>
+      <h2 id="modal-title">Judul Artefak</h2>
+      <p id="modal-desc">Deskripsi sejarah.</p>
+      <p id="modal-fact" class="hidden"></p>
+      <button id="modal-close" type="button">Lanjut [E]</button>
+    </div>
+
+    <div id="quiz-modal" class="hidden">
+      <div id="qz-tag">KUIS BUDAYA SOPPENG</div>
+      <h2 id="qz-q">Pertanyaan Kuis</h2>
+      <div id="qz-options"></div>
+      <div id="qz-explain" class="hidden"></div>
+      <button id="qz-next" type="button" class="hidden">Soal Berikutnya</button>
+    </div>
+
+    <div id="end-modal" class="hidden">
+      <div class="end-kicker">★ MISI UTAMA SELESAI ★</div>
+      <h2>Terima Kasih, Penjaga Warisan!</h2>
+      <p>Kamu telah membuka seluruh ruangan Villa Yuliana dan mempelajari koleksi Museum Daerah Latemmamala: dari fosil & alat batu Lembah Walanae, naskah Lontara' & simbol kerajaan Soppeng, hingga tenun sutra Bugis Lipa' Sabbe.</p>
+      <div id="end-stats"></div>
+      <div class="end-actions">
+        <button id="btn-end-cutscene" type="button">Putar Cutscene Sejarah [V]</button>
+        <button id="btn-end-continue" type="button">Lanjut Menjelajah</button>
+      </div>
+    </div>
+    <div id="start-overlay">
+      <div class="start-card">
+        <div class="start-subtitle">PROYEK AKHIR GRAFIKA KOMPUTER • EDUCATIONAL GAME</div>
+        <h1>Educational Game 3D: Villa Yuliana Soppeng</h1>
+        <p>Jelajahi bangunan bersejarah 1905–1909 di Watansoppeng (Museum Daerah Latemmamala). Jelajahi kawasan sekitar Watansoppeng dan Lantai 2 Villa dengan bantuan Minimap [N] untuk mengumpulkan 10 benda budaya dan membuka setiap ruangan museum, pelajari koleksinya, serta tuntaskan seluruh misi sampingan budaya Kabupaten Soppeng.</p>
+        <div class="controls-grid">
+          <div><strong>W A S D</strong> : Berjalan</div>
+          <div><strong>Shift</strong> : Berlari</div>
+          <div><strong>E / Klik Kiri</strong> : Ambil · Buka · Pelajari</div>
+          <div><strong>Mouse</strong> : Lihat Sekeliling</div>
+          <div><strong>C</strong> : Kamera First-Person / Orbit</div>
+          <div><strong>L</strong> : Siang / Malam (Bulan, Lampu & Kalong)</div>
+          <div><strong>M</strong> : Backsound Musik</div>
+          <div><strong>N</strong> : Tampilkan / Sembunyikan Minimap</div>
+        </div>
+                <div class="device-choice-label">Pilih Perangkat yang Kamu Gunakan:</div>
+        <div class="device-choice-grid">
+          <button id="btn-start-desktop" type="button" class="device-btn">
+            <span class="dev-icon">💻</span>
+            <span class="dev-title">Laptop / PC</span>
+            <span class="dev-sub">Keyboard (WASD) + Mouse</span>
+          </button>
+          <button id="btn-start-mobile" type="button" class="device-btn">
+            <span class="dev-icon">📱</span>
+            <span class="dev-title">Handphone (HP)</span>
+            <span class="dev-sub">Joystick Virtual + Layar Sentuh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

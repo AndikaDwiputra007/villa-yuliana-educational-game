@@ -1,0 +1,18 @@
+{
+  "name": "villa-yuliana-educational-game-eksterior",
+  "version": "6.26.0",
+  "private": true,
+  "type": "module",
+  "description": "Educational Game 3D \u2014 Villa Yuliana Soppeng berbasis model 3D Blender format glTF (.glb)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

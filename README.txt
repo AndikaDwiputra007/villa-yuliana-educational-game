@@ -14,7 +14,7 @@ TAUTAN PROYEK — EDUCATIONAL GAME 3D VILLA YULIANA SOPPENG
    https://github.com/AndikaDwiputra007/villa-yuliana-educational-game
 
 2. Live Demo Website (Vercel):
-   project-game-villa-yuliana.vercel.app
+   https://project-game-villa-yuliana.vercel.app
 
 PANDUAN INSTALASI & CARA MENJALANKAN
 ------------------------------------------------------------------------

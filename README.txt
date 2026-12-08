@@ -8,6 +8,14 @@ Game ini menghadirkan rekonstruksi interaktif bangunan cagar budaya
 Villa Yuliana (Museum Daerah Latemmamala) beserta kawasan Kota
 Watansoppeng, Kabupaten Soppeng, Sulawesi Selatan.
 
+TAUTAN PROYEK — EDUCATIONAL GAME 3D VILLA YULIANA SOPPENG
+
+1. Repositori GitHub (Source Code):
+   https://github.com/AndikaDwiputra007/villa-yuliana-educational-game
+
+2. Live Demo Website (Vercel):
+   https://isi-link-vercel-kamu.vercel.app
+
 PANDUAN INSTALASI & CARA MENJALANKAN
 ------------------------------------------------------------------------
 Cara 1 - Menggunakan Node.js & Vite (Disarankan):
